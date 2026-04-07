@@ -1,0 +1,29 @@
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgzM2M5NjZhLTYxMjctNGM0MS05Zjk5LTc0NjkyNWVhYmFhYiIsInVzZXJuYW1lIjoiRGFtaWVuIiwiZW1haWwiOiJkYW1pZW5qc3MwMjEwMEBnbWFpbC5jb20iLCJjcmVhdGVkQXQiOiIyMDI2LTA0LTA3VDE0OjI0OjUzLjg4OFoiLCJ1cGRhdGVkQXQiOiIyMDI2LTA0LTA3VDE0OjI0OjUzLjg4OFoiLCJpYXQiOjE3NzU1NzMzNDYsImV4cCI6MTc3NTY1OTc0Nn0.QYwRv3JOawd44qZpyVik9D4xwZIGRClBkAquvdbmsFA
+
+### Register
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "username": "Damien",
+    "email": "damienjss02100@gmail.com",
+    "password": "azerty"
+}
+
+
+### Login
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "damienjss02100@gmail.com",
+    "password": "azerty"
+}
+
+### Get user profile
+GET http://localhost:3000/api/users/profile
+Authorization: Bearer {{token}}
+
+### Logout
+POST http://localhost:3000/api/users/logout
+Authorization: Bearer {{token}}

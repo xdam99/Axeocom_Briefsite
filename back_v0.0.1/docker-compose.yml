@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: axeobrief_postgres
+    restart: always
+    env_file:
+      - .env.docker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U user -d eventhub" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: axeobrief_backend
+    restart: always
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.docker
+
+volumes:
+  pgdata:
